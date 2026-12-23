@@ -2,6 +2,8 @@
 
 A personal kanban to-do board. Your tasks live in one file, `kan-do.json`, in a folder you choose.
 
+![A kan-do board with four color-coded lanes of tasks](docs/screenshot.png)
+
 ## Install
 
 Download the latest version from the [releases page](https://github.com/phillipsheridan/kan-do/releases/latest).
