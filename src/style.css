@@ -96,3 +96,33 @@ code{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:
 .lane.lift{outline:2px solid var(--acc)}
 .lane.ghost{position:fixed;z-index:50;pointer-events:none;max-width:none;box-shadow:0 12px 28px #0005;rotate:1deg}
 .lane.ghost.tint{box-shadow:inset 0 4px var(--lc),0 12px 28px #0005}
+
+/* Deadlines */
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font-size:14px;font-weight:500;margin:10px 0 4px}
+#ed .row{gap:8px}#ed fieldset p,#donebox p{margin:6px 0 0}
+.bar{height:6px;border-radius:3px;margin-top:10px;background:color-mix(in srgb,var(--b) 25%,var(--card));overflow:hidden}
+.bar i{display:block;height:100%;background:var(--b);border-radius:inherit}
+.due{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin-top:5px;font-size:13px;color:var(--mute)}
+.top .tick{color:var(--ink);font-weight:600}
+
+/* Timeline */
+#timeline{flex:1;overflow:auto;margin:2px 16px 16px;background:var(--lane);border-radius:12px}
+#timeline .empty{padding:16px}
+.r{display:grid;grid-template-columns:230px 1fr;height:64px;border-bottom:1px solid var(--line);cursor:pointer}
+.r:not(.h):hover .n{background:var(--card)}
+.r:focus-visible{outline-offset:-2px}
+.r.h{height:66px;cursor:default;position:sticky;top:0;z-index:4;background:var(--lane);font-size:13px;color:var(--mute)}
+.n{position:sticky;left:0;z-index:3;padding:10px 14px;border-right:1px solid var(--line);background:var(--lane)}
+.n b,.n span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n b{font-weight:500}.n span{font-size:13px;color:var(--mute)}
+.n i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--mute)}
+.t{position:relative;overflow:hidden}
+.day{position:absolute;top:0;bottom:0;border-left:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.h .day{padding:5px 0 0 6px;line-height:1.3;white-space:nowrap}
+.h .day b{display:block;color:var(--ink);font-weight:600}
+.span{position:absolute;top:25px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--b) 28%,var(--card));overflow:hidden}
+.span i{display:block;height:100%;background:var(--b)}
+.left{position:absolute;top:22px;padding-left:9px;font-size:13px;white-space:nowrap}
+.now{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+.nowtag{position:absolute;bottom:0;translate:-50%;padding:0 7px;border-radius:5px 5px 0 0;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600}

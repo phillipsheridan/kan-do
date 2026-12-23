@@ -24,6 +24,8 @@ sliders button (top right) and **Change location**.
 | Add a task | Type in the box at the bottom of a lane and press Enter |
 | Move a task | Drag it |
 | Set priority or labels | Right-click the task |
+| Set a deadline | Right-click the task and choose **Set deadline** |
+| See deadlines on a timeline | Click **Timeline** at the top |
 | Edit a task | Click it, then click the pencil |
 | Add a lane | Right-click empty space, or use **Add lane** |
 | Reorder lanes | Drag a lane by its header |
@@ -31,11 +33,14 @@ sliders button (top right) and **Change location**.
 | Rename a lane | Click its name |
 | Undo | Ctrl+Z |
 
+Deadline bars start green, turn yellow as time runs out, and are red in the last day. They need one lane marked
+as **Tasks here are done** (in its **...** menu), so finished tasks don't show as overdue.
+
 ## Develop
 
     npm install
     npm start        # run the app
-    npm test         # storage tests
+    npm test         # storage and deadline tests
     npm run dist     # build an installer for this computer into dist/
 
 ## Release

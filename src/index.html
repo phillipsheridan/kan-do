@@ -17,15 +17,20 @@
 <h1>kan-do</h1>
 <input id="q" type="search" placeholder="Search tasks" aria-label="Search tasks">
 <select id="f" aria-label="Filter tasks"></select>
+<button id="view">Timeline</button>
 <button id="addLane">Add lane</button>
 <button id="opts" class="ico" aria-label="Labels and storage" title="Labels and storage"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 6h8M15 6h3M2 14h3M10 14h8"/><circle cx="12.5" cy="6" r="2.3"/><circle cx="7.5" cy="14" r="2.3"/></svg></button>
 </header>
 <p class="note" id="warn" role="alert" hidden><span></span><button id="retry">Try again</button></p>
 <main id="board" aria-label="Lanes"></main>
+<section id="timeline" aria-label="Timeline" hidden></section>
 <div id="menu" role="dialog" aria-label="Options" hidden></div>
 <dialog id="ed" aria-labelledby="edh"><form id="edf"><h2 id="edh">Edit task</h2>
 <label for="et">Title</label><input id="et" required maxlength="300">
-<label for="en">Notes</label><textarea id="en" rows="6"></textarea>
+<label for="en">Notes</label><textarea id="en" rows="5"></textarea>
+<fieldset><legend>Deadline</legend><div class="row"><input id="edate" class="grow" type="date" min="1900-01-02" max="2999-12-31" aria-label="Deadline date"><input id="etime" class="grow" type="time" aria-label="Deadline time"><button type="button" id="eclear">Clear</button></div>
+<p>Without a time, it's due at 11:59 PM.</p></fieldset>
+<div id="donebox" hidden><label for="edone">Which lane means done?</label><select id="edone"></select><p>Deadlines need this, so finished tasks don't show as overdue. You can change it later in the lane's ⋯ menu.</p></div>
 <div class="end"><button type="button" id="ecancel">Cancel</button><button class="main">Save</button></div></form></dialog>
 <dialog id="od" aria-labelledby="odh"><h2 id="odh">Labels and storage</h2>
 <div id="lablist"></div>
@@ -33,6 +38,8 @@
 <code id="where"></code>
 <p id="moveerr" role="alert"></p>
 <div class="end"><button id="reveal">Show in folder</button><button id="move">Change location…</button><button id="odone" class="main">Done</button></div></dialog>
+<dialog id="msg" role="alertdialog" aria-labelledby="msgh" aria-describedby="msgp"><h2 id="msgh"></h2><p id="msgp"></p><div class="end"><button id="msgok" class="main">OK</button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="deadline.js"></script>
 <script src="app.js"></script>
 </body></html>

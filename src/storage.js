@@ -11,9 +11,15 @@ const fileIn = folder => path.join(folder, FILE);
 
 const newBoard = () => ({
   version: 1,
-  lanes: ['To do', 'In progress', 'Done'].map(name => ({ id: randomUUID(), name, color: null, cards: [] })),
+  lanes: ['To do', 'In progress', 'Done'].map(name => ({ id: randomUUID(), name, color: null, done: name === 'Done', cards: [] })),
   labels: [],
 });
+
+// A date as ISO text, or null if it isn't one the app can show.
+const date = v => {
+  const t = typeof v === 'string' ? Date.parse(v) : NaN;
+  return t >= Date.UTC(1900, 0, 1) && t < Date.UTC(3000, 0, 3) ? new Date(t).toISOString() : null;
+};
 
 // Returns a well-formed copy of the board, or throws if it isn't one.
 function clean(d) {
@@ -33,12 +39,16 @@ function clean(d) {
       id: unique(l.id),
       name: String(l.name),
       color: HEX.test(l.color) ? l.color : null,
+      done: l.done === true,
       cards: (l.cards || []).map(c => ({
         id: unique(c.id),
         title: String(c.title),
         notes: String(c.notes || ''),
         pri: Math.min(4, Math.max(0, c.pri | 0)),
         labels: (c.labels || []).map(String).filter(id => known.has(id)),
+        due: date(c.due),
+        // When the deadline was set, which is where its bar starts
+        dueSet: date(c.due) && (date(c.dueSet) || new Date().toISOString()),
       })),
     })),
     labels,
