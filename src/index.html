@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>kan-do</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<section id="setup" hidden><div>
+<h1>kan-do</h1>
+<h2>Where should your to-do list live?</h2>
+<p>Your tasks are saved to a file on this computer. Pick a folder that already has a kan-do board to open it.</p>
+<p id="seterr" role="alert" hidden></p>
+<code id="setpath"></code>
+<div class="end"><button id="setchoose">Choose another folder…</button><button id="setuse" class="main">Use this folder</button></div>
+</div></section>
+<header>
+<h1>kan-do</h1>
+<input id="q" type="search" placeholder="Search tasks" aria-label="Search tasks">
+<select id="f" aria-label="Filter tasks"></select>
+<button id="addLane">Add lane</button>
+<button id="opts" class="ico" aria-label="Labels and storage" title="Labels and storage"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 6h8M15 6h3M2 14h3M10 14h8"/><circle cx="12.5" cy="6" r="2.3"/><circle cx="7.5" cy="14" r="2.3"/></svg></button>
+</header>
+<p class="note" id="warn" role="alert" hidden><span></span><button id="retry">Try again</button></p>
+<main id="board" aria-label="Lanes"></main>
+<div id="menu" role="dialog" aria-label="Options" hidden></div>
+<dialog id="ed" aria-labelledby="edh"><form id="edf"><h2 id="edh">Edit task</h2>
+<label for="et">Title</label><input id="et" required maxlength="300">
+<label for="en">Notes</label><textarea id="en" rows="6"></textarea>
+<div class="end"><button type="button" id="ecancel">Cancel</button><button class="main">Save</button></div></form></dialog>
+<dialog id="od" aria-labelledby="odh"><h2 id="odh">Labels and storage</h2>
+<div id="lablist"></div>
+<h3>Storage location</h3><p>Your board is saved here automatically. Changing location copies it to the new folder, or opens the board already there.</p>
+<code id="where"></code>
+<p id="moveerr" role="alert"></p>
+<div class="end"><button id="reveal">Show in folder</button><button id="move">Change location…</button><button id="odone" class="main">Done</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="app.js"></script>
+</body></html>
