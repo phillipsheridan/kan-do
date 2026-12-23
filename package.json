@@ -1,7 +1,7 @@
 {
   "name": "kan-do",
   "productName": "kan-do",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "A personal kanban to-do board that keeps your tasks in a file on your own machine.",
   "main": "src/main.js",
