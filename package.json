@@ -51,5 +51,12 @@
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "plist": "^5.2.2",
+    "tar": "^8.0.2",
+    "minimatch@9": "^11.0.8",
+    "minimatch@10": "^11.0.8",
+    "semver@7": "^7.8.6"
   }
 }
