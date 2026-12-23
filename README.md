@@ -2,8 +2,17 @@
 
 A personal kanban to-do board. Your tasks live in one file, `kan-do.json`, in a folder you choose.
 
-    npm install
-    npm start
+## Install
+
+Download the latest version from the [releases page](https://github.com/phillipsheridan/kan-do/releases/latest).
+kan-do isn't signed with a paid certificate yet, so your computer will warn you the first time.
+
+**Windows:** run the `.exe`. If SmartScreen appears, click **More info**, then **Run anyway**.
+
+**Mac:** open the `.dmg` and drag kan-do to Applications. Open it once and dismiss the warning, then go to
+**System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+
+## Use
 
 The first launch asks where to keep your list, and kan-do remembers the answer. To move it later, use the
 sliders button (top right) and **Change location**.
@@ -20,4 +29,17 @@ sliders button (top right) and **Change location**.
 | Rename a lane | Click its name |
 | Undo | Ctrl+Z |
 
-Run the storage tests with `npm test`.
+## Develop
+
+    npm install
+    npm start        # run the app
+    npm test         # storage tests
+    npm run dist     # build an installer for this computer into dist/
+
+## Release
+
+    npm version patch            # or minor / major: updates the version, commits and tags it
+    git push --follow-tags
+
+GitHub Actions builds both installers and attaches them to a draft release. Check it, then publish it from
+the releases page. To try the builds without releasing, run the workflow by hand from the Actions tab.

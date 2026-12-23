@@ -72,7 +72,10 @@ else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.on('window-all-closed', () => app.quit());
   app.whenReady().then(() => {
-    Menu.setApplicationMenu(null);
+    // Mac shortcuts such as Cmd+C, Cmd+V and Cmd+Q only work if they are in the menu bar. Windows needs no menu.
+    Menu.setApplicationMenu(process.platform === 'darwin'
+      ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }])
+      : null);
     win = new BrowserWindow({
       width: 1200, height: 800, minWidth: 420, minHeight: 400, title: 'kan-do',
       webPreferences: { preload: path.join(__dirname, 'preload.js') },

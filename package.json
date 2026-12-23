@@ -7,9 +7,49 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node --test"
+    "test": "node --test",
+    "dist": "electron-builder --publish never"
+  },
+  "license": "MIT",
+  "author": "Phillip Sheridan",
+  "homepage": "https://github.com/phillipsheridan/kan-do",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phillipsheridan/kan-do.git"
+  },
+  "build": {
+    "appId": "com.phillipsheridan.kan-do",
+    "files": [
+      "src/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "kan-do-${version}-windows.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "kan-do-${version}-mac.${ext}",
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false
+    }
   },
   "devDependencies": {
-    "electron": "^45.8.2"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
   }
 }
